@@ -50,7 +50,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Button
@@ -358,7 +358,7 @@ private fun AdhkarHomeCard(now: Long, zone: ZoneId, onClick: () -> Unit) {
                 )
             }
             Icon(
-                Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                Icons.Filled.KeyboardArrowLeft,
                 contentDescription = null,
                 tint = scheme.onSurfaceVariant,
             )
