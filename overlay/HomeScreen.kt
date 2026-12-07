@@ -383,7 +383,7 @@ private fun DhikrCard(now: Long, zone: ZoneId) {
         Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Text(
-                "${count.ar()} / ${item.repeat.ar()}",
+                "${count.ar()} من ${item.repeat.ar()}",
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -495,7 +495,7 @@ private fun TimeRow(
 ) {
     val scheme = MaterialTheme.colorScheme
     val textColor = when {
-        highlighted -> Color.White
+        highlighted -> scheme.onSurface
         passed -> scheme.onSurfaceVariant.copy(alpha = 0.6f)
         else -> scheme.onSurface
     }
@@ -506,8 +506,9 @@ private fun TimeRow(
             .padding(vertical = 3.dp)
             .clip(RoundedCornerShape(18.dp))
             .then(
-                if (highlighted) Modifier.background(Brush.linearGradient(listOf(Color(0xFF138A66), Color(0xFF0B4A36))))
-                else Modifier.background(scheme.surfaceVariant.copy(alpha = 0.45f)),
+                if (highlighted) Modifier.background(
+                    Brush.horizontalGradient(listOf(Gold.copy(alpha = 0.24f), Gold.copy(alpha = 0.08f))),
+                ) else Modifier.background(scheme.surfaceVariant.copy(alpha = 0.45f)),
             )
             .padding(start = 16.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
