@@ -77,6 +77,7 @@
     <string name="settings_asr">حساب العصر</string>
     <string name="asr_standard">الجمهور (ظل المثل)</string>
     <string name="asr_hanafi">الحنفي (ظل المثلين)</string>
+    <string name="method_auto">تلقائي حسب الدولة</string>
     <string name="method_umm_al_qura">أم القرى (مكة المكرمة)</string>
     <string name="method_egyptian">الهيئة المصرية العامة للمساحة</string>
     <string name="method_mwl">رابطة العالم الإسلامي</string>
