@@ -140,10 +140,7 @@ fun HomeScreen(store: AppStore, refreshKey: Int, onOpenSettings: () -> Unit) {
                 val hijriDate = if (now >= window.today.maghrib) today.plusDays(1) else today
                 Appear(0) { Hero(window, now, settings, HijriCalendar.format(hijriDate), use24) }
                 Appear(1) { TimesCard(window, now, zone, use24, settings, store) }
-                Appear(2) { MissionCard(store, window, now, today, today in done) }
-                settings.location?.let { loc -> Appear(3) { QiblaCard(loc.lat, loc.lon) } }
-                Appear(4) { DhikrCard(now, zone) }
-                Appear(5) { StreakCard(done, today) }
+                settings.location?.let { loc -> Appear(2) { QiblaCard(loc.lat, loc.lon) } }
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -317,38 +314,6 @@ private fun Hero(window: PrayerWindow, now: Long, settings: Settings, hijri: Str
     }
 }
 
-@Composable
-private fun MissionCard(store: AppStore, window: PrayerWindow, now: Long, today: LocalDate, isDone: Boolean) {
-    val haptic = LocalHapticFeedback.current
-    val t = window.today
-    RCard(container = if (isDone) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface) {
-        Text(
-            stringResource(R.string.mission_title),
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-        )
-        Spacer(Modifier.height(4.dp))
-        val hint = when {
-            isDone -> stringResource(R.string.mission_done)
-            now in t.fajr..t.sunrise ->
-                stringResource(R.string.mission_before_sunrise, formatCountdown(t.sunrise - now))
-            else -> stringResource(R.string.mission_after)
-        }
-        Text(hint, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Spacer(Modifier.height(12.dp))
-        if (isDone) {
-            TextButton(onClick = { store.setDone(today, false) }) { Text(stringResource(R.string.mission_undo)) }
-        } else {
-            Button(
-                onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    store.setDone(today, true)
-                },
-                shape = RoundedCornerShape(16.dp),
-                modifier = Modifier.fillMaxWidth().height(52.dp),
-            ) { Text(stringResource(R.string.mission_confirm), style = MaterialTheme.typography.titleSmall) }
-        }
-    }
-}
 
 /** ذكر الصباح أو المساء بحسب وقت اليوم، والضغط على البطاقة يعدّ التكرار. */
 @Composable
