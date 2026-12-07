@@ -72,6 +72,13 @@ jobs:
               tap_last("Cairo")
           time.sleep(4)
           shot("02_home")
+          open("shots/clock.txt", "w").write(
+              "device_date: " + adb("shell", "date").strip()
+              + "\ndevice_utc: " + adb("shell", "date", "-u").strip()
+              + "\ntimezone: " + adb("shell", "getprop", "persist.sys.timezone").strip()
+              + "\nlocale: " + adb("shell", "getprop", "ro.product.locale").strip() + "\n")
+          adb("shell", "uiautomator", "dump", "/sdcard/home.xml")
+          adb("pull", "/sdcard/home.xml", "shots/home.xml")
           adb("shell", "input", "swipe", "540", "1500", "540", "500", "400")
           shot("03_home_scrolled")
           adb("shell", "input", "swipe", "540", "1500", "540", "400", "400")
@@ -126,4 +133,6 @@ jobs:
           make_latest: false
           files: |
             shots/*.png
+            shots/home.xml
+            shots/clock.txt
             shots/ui_last.xml
