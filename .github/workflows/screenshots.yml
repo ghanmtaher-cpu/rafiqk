@@ -96,6 +96,7 @@ jobs:
           adb("pull", "/sdcard/a2.xml", "shots/adhkar_evening.xml")
           adb("shell", "input", "tap", "781", "437")
           time.sleep(3)
+          shot("14_adhkar_morning")
           adb("shell", "uiautomator", "dump", "/sdcard/a3.xml")
           adb("pull", "/sdcard/a3.xml", "shots/adhkar_morning.xml")
           for i in range(21):
