@@ -63,7 +63,7 @@ jobs:
               t = t.replace(old, new)
           open(h, "w", encoding="utf8").write(t)
           b = d + "/app/build.gradle.kts"
-          s = open(b).read().replace("versionCode = 5", "versionCode = 11").replace('versionName = "2.3.0"', 'versionName = "3.2.0"')
+          s = open(b).read().replace("versionCode = 5", "versionCode = 12").replace('versionName = "2.3.0"', 'versionName = "3.3.0"')
           open(b, "w").write(s)
           PYEOF
 
