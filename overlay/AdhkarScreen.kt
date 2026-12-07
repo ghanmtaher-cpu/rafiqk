@@ -93,7 +93,7 @@ fun AdhkarScreen() {
             Spacer(Modifier.height(16.dp))
             Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                 Text(
-                    "${count.ar()} / ${item.repeat.ar()}",
+                    "${count.ar()} من ${item.repeat.ar()}",
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = Gold,
                 )
@@ -125,7 +125,7 @@ fun AdhkarScreen() {
         }
 
         Text(
-            "${(index + 1).ar()} / ${list.size.ar()}",
+            "الذكر ${(index + 1).ar()} من ${list.size.ar()}",
             style = MaterialTheme.typography.labelMedium,
             color = scheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
