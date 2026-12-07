@@ -163,7 +163,7 @@ private fun androidx.compose.foundation.layout.RowScope.SegmentPill(
         Modifier
             .weight(1f)
             .clip(RoundedCornerShape(50))
-            .background(if (selected) Gold.copy(alpha = 0.16f) else Color.Transparent)
+            .background(if (selected) scheme.primary else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(vertical = 9.dp),
         contentAlignment = Alignment.Center,
@@ -171,7 +171,7 @@ private fun androidx.compose.foundation.layout.RowScope.SegmentPill(
         Text(
             label,
             style = MaterialTheme.typography.labelLarge,
-            color = if (selected) Gold else scheme.onSurfaceVariant,
+            color = if (selected) scheme.onPrimary else scheme.onSurfaceVariant,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
         )
     }
