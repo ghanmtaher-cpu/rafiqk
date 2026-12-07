@@ -124,8 +124,10 @@ fun AdhkarScreen() {
             ) { Text(stringResource(R.string.adhkar_next)) }
         }
 
+        val maxNum = list.maxOfOrNull { it.num } ?: 0
         Text(
-            "الذكر ${(index + 1).ar()} من ${list.size.ar()}",
+            if (maxNum > 0) "الذكر ${item.num.ar()} من ${maxNum.ar()}"
+            else "الذكر ${(index + 1).ar()} من ${list.size.ar()}",
             style = MaterialTheme.typography.labelMedium,
             color = scheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
