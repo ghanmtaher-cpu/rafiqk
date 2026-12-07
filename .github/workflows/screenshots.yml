@@ -88,8 +88,16 @@ jobs:
           tap_last("الأذكار")
           time.sleep(2)
           shot("05_adhkar")
+          adb("shell", "uiautomator", "dump", "/sdcard/a1.xml")
+          adb("pull", "/sdcard/a1.xml", "shots/adhkar_open.xml")
           tap_last("مساء")
           shot("06_adhkar_evening")
+          adb("shell", "uiautomator", "dump", "/sdcard/a2.xml")
+          adb("pull", "/sdcard/a2.xml", "shots/adhkar_evening.xml")
+          tap_last("صباح")
+          time.sleep(2)
+          adb("shell", "uiautomator", "dump", "/sdcard/a3.xml")
+          adb("pull", "/sdcard/a3.xml", "shots/adhkar_morning.xml")
           tap_last("السجل")
           shot("07_history")
           tap_last("الإعدادات")
@@ -134,5 +142,8 @@ jobs:
           files: |
             shots/*.png
             shots/home.xml
+            shots/adhkar_open.xml
+            shots/adhkar_evening.xml
+            shots/adhkar_morning.xml
             shots/clock.txt
             shots/ui_last.xml
