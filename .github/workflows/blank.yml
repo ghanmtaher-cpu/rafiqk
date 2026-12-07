@@ -42,6 +42,7 @@ jobs:
           cp overlay/Root.kt "$UI/Root.kt"
           cp overlay/AdhkarScreen.kt "$UI/AdhkarScreen.kt"
           cp overlay/HomeScreen.kt "$UI/HomeScreen.kt"
+          cp overlay/HistoryScreen.kt "$UI/HistoryScreen.kt"
           cp overlay/SettingsScreen.kt "$UI/SettingsScreen.kt"
           cp overlay/PrayerEngine.kt "$PROJECT_DIR/app/src/main/java/com/rafiqk/app/prayer/PrayerEngine.kt"
           cp overlay/AppStore.kt "$PROJECT_DIR/app/src/main/java/com/rafiqk/app/data/AppStore.kt"
@@ -62,7 +63,7 @@ jobs:
               t = t.replace(old, new)
           open(h, "w", encoding="utf8").write(t)
           b = d + "/app/build.gradle.kts"
-          s = open(b).read().replace("versionCode = 5", "versionCode = 8").replace('versionName = "2.3.0"', 'versionName = "3.0.0"')
+          s = open(b).read().replace("versionCode = 5", "versionCode = 9").replace('versionName = "2.3.0"', 'versionName = "3.1.0"')
           open(b, "w").write(s)
           PYEOF
 
