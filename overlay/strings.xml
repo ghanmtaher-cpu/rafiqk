@@ -43,6 +43,7 @@
 
     <string name="dhikr_morning">أذكار الصباح</string>
     <string name="dhikr_evening">أذكار المساء</string>
+    <string name="home_adhkar_open">اضغط للانتقال إلى الأذكار</string>
     <string name="dhikr_tap_count">اضغط للعدّ</string>
     <string name="dhikr_tap_next">اضغط للذكر التالي</string>
 
