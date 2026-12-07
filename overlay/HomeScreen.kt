@@ -26,6 +26,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.ui.graphics.drawscope.rotate
 import kotlin.math.cos
 import kotlin.math.sin
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.ui.geometry.Size
@@ -49,8 +50,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Button
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -101,7 +105,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 
 @Composable
-fun HomeScreen(store: AppStore, refreshKey: Int, onOpenSettings: () -> Unit) {
+fun HomeScreen(store: AppStore, refreshKey: Int, onOpenSettings: () -> Unit, onOpenAdhkar: () -> Unit) {
     val ctx = LocalContext.current
     val settings by store.settings.collectAsState()
     val done by store.doneDates.collectAsState()
@@ -140,7 +144,8 @@ fun HomeScreen(store: AppStore, refreshKey: Int, onOpenSettings: () -> Unit) {
                 val hijriDate = if (now >= window.today.maghrib) today.plusDays(1) else today
                 Appear(0) { Hero(window, now, settings, HijriCalendar.format(hijriDate), use24) }
                 Appear(1) { TimesCard(window, now, zone, use24, settings, store) }
-                settings.location?.let { loc -> Appear(2) { QiblaCard(loc.lat, loc.lon) } }
+                Appear(2) { AdhkarHomeCard(now, zone, onOpenAdhkar) }
+                settings.location?.let { loc -> Appear(3) { QiblaCard(loc.lat, loc.lon) } }
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -316,6 +321,51 @@ private fun Hero(window: PrayerWindow, now: Long, settings: Settings, hijri: Str
 
 
 /** ذكر الصباح أو المساء بحسب وقت اليوم، والضغط على البطاقة يعدّ التكرار. */
+/** بطاقة الأذكار في الرئيسية: مدخل سريع إلى تبويب الأذكار، ويتغيّر عنوانها صباحاً ومساءً. */
+@Composable
+private fun AdhkarHomeCard(now: Long, zone: ZoneId, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val morning = Instant.ofEpochMilli(now).atZone(zone).hour < 12
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(26.dp),
+        color = scheme.surface.copy(alpha = 0.62f),
+        contentColor = scheme.onSurface,
+        border = BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = 0.55f)),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier.size(42.dp).clip(CircleShape).background(Gold.copy(alpha = 0.15f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(Icons.Filled.Star, contentDescription = null, tint = Gold, modifier = Modifier.size(20.dp))
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    stringResource(if (morning) R.string.dhikr_morning else R.string.dhikr_evening),
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    stringResource(R.string.home_adhkar_open),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant,
+                )
+            }
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                contentDescription = null,
+                tint = scheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
 @Composable
 private fun DhikrCard(now: Long, zone: ZoneId) {
     val haptic = LocalHapticFeedback.current
