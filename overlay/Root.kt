@@ -104,7 +104,7 @@ fun RafiqkRoot(store: AppStore, refreshKey: Int) {
                     label = "tabs",
                 ) { current ->
                     when (current) {
-                        0 -> HomeScreen(store, refreshKey, onOpenSettings = { tab = 3 })
+                        0 -> HomeScreen(store, refreshKey, onOpenSettings = { tab = 3 }, onOpenAdhkar = { tab = 1 })
                         1 -> AdhkarScreen()
                         2 -> HistoryScreen(store)
                         else -> SettingsScreen(store, refreshKey)
