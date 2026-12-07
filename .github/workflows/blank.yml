@@ -34,6 +34,17 @@ jobs:
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
 
+      - name: Apply redesign overlay (night theme, prayer ring, 4-tab bar)
+        run: |
+          UI="$PROJECT_DIR/app/src/main/java/com/rafiqk/app/ui"
+          cp overlay/Theme.kt "$UI/theme/Theme.kt"
+          cp overlay/Components.kt "$UI/Components.kt"
+          cp overlay/Root.kt "$UI/Root.kt"
+          cp overlay/AdhkarScreen.kt "$UI/AdhkarScreen.kt"
+          cp overlay/HomeScreen.kt "$UI/HomeScreen.kt"
+          cp overlay/strings.xml "$PROJECT_DIR/app/src/main/res/values/strings.xml"
+          ls -l "$UI" "$UI/theme"
+
       - name: Apply adhkar update (Muqaddim booklet, auto-advance)
         run: |
           cp patch/AzkarData.kt "$PROJECT_DIR/app/src/main/java/com/rafiqk/app/data/AzkarData.kt"
@@ -48,7 +59,7 @@ jobs:
               t = t.replace(old, new)
           open(h, "w", encoding="utf8").write(t)
           b = d + "/app/build.gradle.kts"
-          s = open(b).read().replace("versionCode = 5", "versionCode = 6").replace('versionName = "2.3.0"', 'versionName = "2.4.0"')
+          s = open(b).read().replace("versionCode = 5", "versionCode = 8").replace('versionName = "2.3.0"', 'versionName = "3.0.0"')
           open(b, "w").write(s)
           PYEOF
 
@@ -60,12 +71,15 @@ jobs:
             echo "$KEYSTORE_BASE64" | base64 -d > "$PROJECT_DIR/rafiqk.jks"
           fi
 
-      - name: Download Cairo font
+      - name: Download Arabic fonts
         run: |
           mkdir -p "$PROJECT_DIR/app/src/main/res/font"
           curl --fail --location --retry 3 \
             "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf" \
             --output "$PROJECT_DIR/app/src/main/res/font/cairo.ttf"
+          curl --fail --location --retry 3 \
+            "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf" \
+            --output "$PROJECT_DIR/app/src/main/res/font/amiri.ttf"
           ls -l "$PROJECT_DIR/app/src/main/res/font"
 
       - name: Set up Gradle
