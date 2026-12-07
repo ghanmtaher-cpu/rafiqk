@@ -42,6 +42,9 @@ jobs:
           cp overlay/Root.kt "$UI/Root.kt"
           cp overlay/AdhkarScreen.kt "$UI/AdhkarScreen.kt"
           cp overlay/HomeScreen.kt "$UI/HomeScreen.kt"
+          cp overlay/SettingsScreen.kt "$UI/SettingsScreen.kt"
+          cp overlay/PrayerEngine.kt "$PROJECT_DIR/app/src/main/java/com/rafiqk/app/prayer/PrayerEngine.kt"
+          cp overlay/AppStore.kt "$PROJECT_DIR/app/src/main/java/com/rafiqk/app/data/AppStore.kt"
           cp overlay/strings.xml "$PROJECT_DIR/app/src/main/res/values/strings.xml"
           ls -l "$UI" "$UI/theme"
 
