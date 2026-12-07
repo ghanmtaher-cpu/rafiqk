@@ -24,7 +24,7 @@ jobs:
         run: |
           mkdir -p shots
           cat > shots.py <<'PYEOF'
-          import subprocess, time, re, sys
+          import subprocess, time, re
           import xml.etree.ElementTree as ET
 
           def adb(*a):
@@ -35,21 +35,25 @@ jobs:
               adb("pull", "/sdcard/u.xml", "u.xml")
               return ET.parse("u.xml").getroot()
 
-          def find(text):
+          def all_matches(text):
+              out = []
               for n in dump().iter("node"):
                   t = (n.get("text") or "") + " " + (n.get("content-desc") or "")
                   if text in t:
                       m = re.findall(r"\d+", n.get("bounds"))
-                      x1, y1, x2, y2 = map(int, m)
-                      return (x1 + x2) // 2, (y1 + y2) // 2
-              return None
+                      if len(m) == 4:
+                          x1, y1, x2, y2 = map(int, m)
+                          out.append(((x1 + x2) // 2, (y1 + y2) // 2))
+              return out
 
-          def tap(text):
-              p = find(text)
-              print("tap", text, p, flush=True)
-              if p:
-                  adb("shell", "input", "tap", str(p[0]), str(p[1]))
-              return p
+          def tap_last(text):
+              pts = all_matches(text)
+              print("tap", text, pts, flush=True)
+              if pts:
+                  x, y = pts[-1]
+                  adb("shell", "input", "tap", str(x), str(y))
+                  return True
+              return False
 
           def shot(name):
               time.sleep(2)
@@ -57,14 +61,15 @@ jobs:
               print("shot", name, flush=True)
 
           adb("shell", "pm", "grant", "com.rafiqk.app", "android.permission.POST_NOTIFICATIONS")
+          adb("shell", "appops", "set", "com.rafiqk.app", "SCHEDULE_EXACT_ALARM", "allow")
           adb("shell", "am", "start", "-n", "com.rafiqk.app/.MainActivity")
           time.sleep(6)
           shot("00_setup")
-          tap("اختيار مدينة")
+          tap_last("اختيار مدينة")
           time.sleep(2)
           shot("01_cities")
-          if not tap("القاهرة"):
-              tap("Cairo")
+          if not tap_last("القاهرة"):
+              tap_last("Cairo")
           time.sleep(4)
           shot("02_home")
           adb("shell", "input", "swipe", "540", "1500", "540", "500", "400")
@@ -73,17 +78,19 @@ jobs:
           shot("04_home_bottom")
           adb("shell", "input", "swipe", "540", "500", "540", "1700", "400")
           adb("shell", "input", "swipe", "540", "500", "540", "1700", "400")
-          tap("السجل")
-          shot("05_history")
-          tap("الإعدادات")
-          shot("06_settings")
-          adb("shell", "input", "swipe", "540", "1500", "540", "400", "400")
-          shot("07_settings_scrolled")
-          tap("الرئيسية")
-          time.sleep(1)
-          tap("أذكار المساء")
+          tap_last("الأذكار")
           time.sleep(2)
-          shot("08_adhkar")
+          shot("05_adhkar")
+          tap_last("مساء")
+          shot("06_adhkar_evening")
+          tap_last("السجل")
+          shot("07_history")
+          tap_last("الإعدادات")
+          shot("08_settings")
+          adb("shell", "input", "swipe", "540", "1500", "540", "400", "400")
+          shot("09_settings_scrolled")
+          tap_last("الرئيسية")
+          shot("10_home_again")
           open("shots/ui_last.xml", "w").write(open("u.xml", encoding="utf8").read())
           PYEOF
 
