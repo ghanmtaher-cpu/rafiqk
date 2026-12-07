@@ -32,6 +32,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -142,15 +143,24 @@ fun SettingsScreen(store: AppStore, refreshKey: Int) {
             Spacer(Modifier.height(10.dp))
             Text(stringResource(R.string.settings_asr), style = MaterialTheme.typography.titleSmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
+                // المختار ذهبي ممتلئ بنص داكن: أوضح حالة اختيار في التطبيق كله.
+                val chipColors = FilterChipDefaults.filterChipColors(
+                    containerColor = Color.Transparent,
+                    labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    selectedContainerColor = MaterialTheme.colorScheme.primary,
+                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                )
                 FilterChip(
                     selected = !s.hanafi,
                     onClick = { update { it.copy(hanafi = false) } },
                     label = { Text(stringResource(R.string.asr_standard)) },
+                    colors = chipColors,
                 )
                 FilterChip(
                     selected = s.hanafi,
                     onClick = { update { it.copy(hanafi = true) } },
                     label = { Text(stringResource(R.string.asr_hanafi)) },
+                    colors = chipColors,
                 )
             }
         }
