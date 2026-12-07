@@ -98,6 +98,22 @@ jobs:
           time.sleep(3)
           adb("shell", "uiautomator", "dump", "/sdcard/a3.xml")
           adb("pull", "/sdcard/a3.xml", "shots/adhkar_morning.xml")
+          for i in range(21):
+              tap_last("التالي")
+              time.sleep(0.4)
+          shot("11_adhkar_num21")
+          adb("shell", "uiautomator", "dump", "/sdcard/a4.xml")
+          adb("pull", "/sdcard/a4.xml", "shots/adhkar_num21.xml")
+          for i in range(3):
+              tap_last("سبحان الله")
+              time.sleep(0.4)
+          shot("12_adhkar_num21_counted")
+          adb("shell", "uiautomator", "dump", "/sdcard/a5.xml")
+          adb("pull", "/sdcard/a5.xml", "shots/adhkar_num21_counted.xml")
+          tap_last("التالي")
+          shot("13_adhkar_num21_next")
+          adb("shell", "uiautomator", "dump", "/sdcard/a6.xml")
+          adb("pull", "/sdcard/a6.xml", "shots/adhkar_num21_next.xml")
           tap_last("السجل")
           shot("07_history")
           tap_last("الإعدادات")
@@ -145,5 +161,8 @@ jobs:
             shots/adhkar_open.xml
             shots/adhkar_evening.xml
             shots/adhkar_morning.xml
+            shots/adhkar_num21.xml
+            shots/adhkar_num21_counted.xml
+            shots/adhkar_num21_next.xml
             shots/clock.txt
             shots/ui_last.xml
